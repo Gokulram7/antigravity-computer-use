@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "computer-use": {
+      "command": "C:\\Users\\<YOUR_USER>\\.gemini\\antigravity\\scratch\\antigravity-computer-use\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "agy_computer_use.server"
+      ],
+      "env": {
+        "PYTHONPATH": "C:\\Users\\<YOUR_USER>\\.gemini\\antigravity\\scratch\\antigravity-computer-use\\src"
+      }
+    }
+  }
+}
