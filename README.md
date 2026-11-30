@@ -1,34 +1,119 @@
-# Antigravity Computer Use (Windows) — v0.2.0
+# Windows Computer Use MCP
 
-Zero-disturbance Windows desktop computer-use toolkit & MCP server built for Google Antigravity:
+[![CI](https://github.com/jeanluyac-sketch/antigravity-computer-use/actions/workflows/ci.yml/badge.svg)](https://github.com/jeanluyac-sketch/antigravity-computer-use/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-- **Virtual Display Driver (`MttVDD`)**: Detects and prioritizes dedicated virtual monitors (`display_status`, `move_window_to_display`, `launch_app_on_display`), with one-click elevated installer (`scripts/install-vdd-admin.cmd`) and manager (`scripts/manage-vdd.ps1`).
-- **Hidden Isolated Windows Desktop (`CreateDesktopW`)**: `launch_on_isolated_desktop` & `list_isolated_windows` run GUI apps on `WinSta0\AntigravityDesktop` with zero Admin rights — completely separate window stack and focus from the user's physical desktop.
-- **Targeted Window Capture (`PrintWindow` + `PW_RENDERFULLCONTENT`)**: Captures specific windows even when occluded or on a virtual display, with optional coordinate grid and **Set-of-Mark** UIA element badges.
-- **Zero-Disturbance Input Guards**:
-  - **Background-first defaults** (`mode="background"` / `"message"` via `WM_CHAR`/`WM_KEYDOWN`/`WM_LBUTTONDOWN` to the focused child control).
-  - **User-Activity Guard** (`GetLastInputInfo`): aborts `SendInput`/`paste` if the user moved the mouse or typed recently (`reason: "user_active"`).
-  - **Strict Per-Chunk Focus Lock**: verifies foreground window every 16 characters during `SendInput` and aborts immediately if focus moves to another app (`reason: "focus_lost"`).
-  - **Atomic Focus & Cursor Restore**: saves and restores both previous foreground window and mouse cursor.
-  - **No blind global typing**: `type_text` and `press_keys` require `hwnd`/`title_contains` unless `allow_global=True`.
-- **Windows UI Automation (`UIAutomationCore.dll`)**: `inspect_ui`, `click_element`, and batch `fill_form` (`Edit`, `Document`, `CheckBox`, `RadioButton`, `ComboBox`, Submit).
-- **Brave CDP Launcher**: `scripts/start-brave-cdp.cmd` opens Brave on a dedicated profile (`--remote-debugging-port=9222`) for background web automation via `chrome-devtools-mcp`.
+**Zero-disturbance computer use for Windows, as an MCP server.** Let an AI agent drive native Windows apps (Win32, WPF, WinUI, Electron, Java, Qt) *without* stealing your mouse, keyboard or focus while you keep working.
 
-## Quick Install (Fresh Windows PC)
+Works with any [Model Context Protocol](https://modelcontextprotocol.io) client: Claude Desktop, Claude Code, Google Antigravity, Cursor, VS Code and others.
+
+> Português: veja [docs/README.pt-BR.md](docs/README.pt-BR.md).
+
+## Why
+
+Most computer-use tools move the real cursor and type into whatever window has focus. If you touch the mouse at the wrong moment, the agent types into your browser. This server is built around the opposite default:
+
+- **Background first.** Clicks and typing are posted to the target window (`WM_*` messages, UI Automation patterns) without taking OS focus.
+- **User-Activity Guard.** Before any foreground input it checks `GetLastInputInfo`; if you moved the mouse or typed recently it aborts with `reason: "user_active"`.
+- **Strict focus lock.** During `SendInput` the target is re-verified every 16 characters; if focus moves it aborts with `reason: "focus_lost"` and restores your cursor and window.
+- **No blind global typing.** `type_text` and `press_keys` require a target window unless `allow_global=True`.
+- **Somewhere else to work.** Apps can run on a virtual monitor (Virtual Display Driver) or on a hidden isolated desktop (`CreateDesktopW`, no admin rights).
+- **Occlusion-proof capture.** `PrintWindow` + `PW_RENDERFULLCONTENT` captures a window even when it is covered or off-screen, with optional grid and Set-of-Mark badges for UI elements.
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `display_status` | Physical/virtual monitors, VDD status, recommended agent monitor |
+| `user_idle_status` | Milliseconds since last user input and the foreground window |
+| `list_windows` | Windows with HWND, title, process, monitor and rects |
+| `move_window_to_display`, `launch_app_on_display` | Put an app on a given (virtual) monitor |
+| `launch_on_isolated_desktop`, `list_isolated_windows` | Run apps on a hidden desktop |
+| `capture_window`, `capture_monitor` | Screenshots, with optional grid / element marks |
+| `inspect_ui` | UI Automation tree of a window |
+| `click`, `click_element`, `drag`, `scroll` | Pointer actions (background by default) |
+| `type_text`, `press_keys` | Keyboard actions with guards |
+| `fill_form` | Batch-fill Edit/CheckBox/Radio/ComboBox fields and submit |
+
+## Install
+
+Requires Windows 10/11 and Python 3.11+. The easiest way is [uv](https://docs.astral.sh/uv/).
+
+Run straight from GitHub:
 
 ```powershell
-git clone <this-repo-url> C:\Users\WINDOWS\.gemini\antigravity\scratch\antigravity-computer-use
-cd C:\Users\WINDOWS\.gemini\antigravity\scratch\antigravity-computer-use
-uv venv .venv
-uv pip install --python .venv\Scripts\python.exe -e .
+uvx --from git+https://github.com/jeanluyac-sketch/antigravity-computer-use windows-computer-use-mcp
 ```
 
-1. Copy `plugin-template\` to `%USERPROFILE%\.gemini\config\plugins\computer-use\` (update paths in `mcp_config.json` if your Windows username differs).
-2. *(Optional)* Run `scripts\install-vdd-admin.cmd` (UAC) to install the Virtual Display Driver.
-3. *(Optional)* Run `scripts\start-brave-cdp.cmd` and add `chrome-devtools-mcp@latest --browserUrl http://127.0.0.1:9222` to `%USERPROFILE%\.gemini\config\mcp_config.json`.
-
-## Run Tests
+Or clone for development:
 
 ```powershell
-.venv\Scripts\python.exe tests\test_computer_use.py
+git clone https://github.com/jeanluyac-sketch/antigravity-computer-use
+cd antigravity-computer-use
+uv venv
+uv pip install -e ".[dev]"
 ```
+
+### Claude Desktop
+
+Add to `%APPDATA%\Claude\claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "windows-computer-use": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/jeanluyac-sketch/antigravity-computer-use", "windows-computer-use-mcp"]
+    }
+  }
+}
+```
+
+### Claude Code
+
+```powershell
+claude mcp add windows-computer-use -- uvx --from git+https://github.com/jeanluyac-sketch/antigravity-computer-use windows-computer-use-mcp
+```
+
+### Google Antigravity
+
+Copy `plugin-template\` to `%USERPROFILE%\.gemini\config\plugins\computer-use\` and set the paths in `mcp_config.json` to your clone. The plugin also ships a skill (`skills/computer-use/SKILL.md`) that teaches the agent the safe workflow.
+
+### Cursor / other clients
+
+Use the same `command` + `args` as the Claude Desktop example in your client's MCP config.
+
+## Optional extras
+
+- **Virtual Display Driver:** `scripts\install-vdd-admin.cmd` (asks for UAC) installs a virtual monitor; `scripts\manage-vdd.ps1` manages it. The agent then works on a screen you are not looking at.
+- **Browser automation without focus:** `scripts\start-brave-cdp.cmd` opens Brave on a dedicated profile with `--remote-debugging-port=9222`, for use with `chrome-devtools-mcp`.
+
+## Recommended agent workflow
+
+1. `display_status` and `list_windows` (or `user_idle_status` before any foreground input).
+2. Isolate the app: `launch_app_on_display`, `move_window_to_display` or `launch_on_isolated_desktop`.
+3. Observe: `inspect_ui(hwnd=..., with_screenshot=true)` or `capture_window(hwnd=..., include_grid=true)`.
+4. Act: `fill_form`, `click_element`, `type_text(..., mode="background")`, `click(..., mode="message")`.
+5. Only if an app ignores background messages, use `mode="paste"` / `mode="sendinput"` with `wait_for_idle_seconds` and `restore_focus=True`.
+
+## Tests
+
+The end-to-end suite opens a real WinForms dialog, captures it, fills it and checks the guards. Run it on a Windows machine with an interactive desktop:
+
+```powershell
+python tests\test_computer_use.py
+```
+
+CI runs lint, a build and an import/tool-registration smoke test on `windows-latest`.
+
+## Security
+
+This server can click and type on your computer. Only connect it to clients and prompts you trust, and read [SECURITY.md](SECURITY.md) to report a vulnerability privately.
+
+## Contributing
+
+Contributions are welcome, including docs and translations. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and issues labelled `good first issue`.
+
+## License
+
+[MIT](LICENSE)

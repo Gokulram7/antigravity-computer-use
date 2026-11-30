@@ -1,0 +1,10 @@
+# Changelog
+
+## Unreleased
+
+- Prepare the project for open source: MIT license, generic MCP client setup (Claude Desktop, Claude Code, Antigravity, Cursor), contributing guide, security policy, issue/PR templates and Windows CI.
+- PyPI distribution name `windows-computer-use-mcp` with a `windows-computer-use-mcp` entry point (old `agy-computer-use-mcp` kept).
+
+## 0.2.0
+
+- Virtual Display Driver support, hidden isolated desktop, PrintWindow capture with Set-of-Mark, background input, User-Activity Guard, strict focus lock, UIA form filling, Brave CDP launcher.

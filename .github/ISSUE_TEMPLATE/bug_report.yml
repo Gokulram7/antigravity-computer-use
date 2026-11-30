@@ -1,0 +1,31 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: call
+    attributes:
+      label: Tool call and result
+      description: The MCP tool name, its arguments and the JSON it returned.
+      render: json
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client and Python version
+      placeholder: Claude Desktop 1.x, Python 3.12
+    validations:
+      required: true
