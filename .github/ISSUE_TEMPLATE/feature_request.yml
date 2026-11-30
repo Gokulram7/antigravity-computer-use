@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a new tool or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed solution
+  - type: textarea
+    id: safety
+    attributes:
+      label: Does it affect the user's focus, mouse or keyboard?
+      description: Explain how it stays zero-disturbance.

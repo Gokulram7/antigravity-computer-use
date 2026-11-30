@@ -1,12 +1,29 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "antigravity-computer-use"
+name = "windows-computer-use-mcp"
 version = "0.2.0"
-description = "Windows computer use MCP server & toolkit for Antigravity: virtual display management, targeted PrintWindow capture, background/SendInput clicking, and Windows UI Automation form filling."
+description = "Zero-disturbance Windows computer-use MCP server: virtual displays, hidden isolated desktops, occlusion-proof window capture, background input and UI Automation form filling. Works with Claude, Antigravity, Cursor and any MCP client."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "jeanluyac-sketch" }]
 requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "computer-use", "windows", "automation", "ui-automation", "agents", "claude"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Desktop Environment",
+    "Topic :: Software Development :: Testing",
+]
 dependencies = [
     "mcp>=1.2.0",
     "pillow>=10.0.0",
@@ -15,9 +32,26 @@ dependencies = [
     "pywin32>=306",
 ]
 
+[project.optional-dependencies]
+dev = ["ruff>=0.6", "pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/jeanluyac-sketch/antigravity-computer-use"
+Issues = "https://github.com/jeanluyac-sketch/antigravity-computer-use/issues"
+Changelog = "https://github.com/jeanluyac-sketch/antigravity-computer-use/blob/main/CHANGELOG.md"
+
 [project.scripts]
+windows-computer-use-mcp = "agy_computer_use.server:main"
 agy-computer-use-mcp = "agy_computer_use.server:main"
 agy-computer-use = "agy_computer_use.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+# Start with correctness-only rules; widen gradually (good first issue).
+select = ["E9", "F63", "F7", "F82"]
