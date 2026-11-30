@@ -1,7 +1,7 @@
 {
   "name": "computer-use",
   "displayName": "Windows Computer Use",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Zero-disturbance Windows desktop automation for Antigravity: virtual display & isolated hidden desktop, targeted PrintWindow capture with Set-of-Mark overlays, background UIA/WM_* clicking & typing, User-Activity Guard + Strict Focus Lock, and batch form filling.",
   "suggestedPrompts": [
     "Check my monitors and virtual display status",

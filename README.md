@@ -9,6 +9,8 @@ Works with any [Model Context Protocol](https://modelcontextprotocol.io) client:
 
 > Português: veja [docs/README.pt-BR.md](docs/README.pt-BR.md).
 
+<!-- mcp-name: io.github.jeanluyac-sketch/windows-computer-use-mcp -->
+
 ## Why
 
 Most computer-use tools move the real cursor and type into whatever window has focus. If you touch the mouse at the wrong moment, the agent types into your browser. This server is built around the opposite default:
@@ -39,7 +41,13 @@ Most computer-use tools move the real cursor and type into whatever window has f
 
 Requires Windows 10/11 and Python 3.11+. The easiest way is [uv](https://docs.astral.sh/uv/).
 
-Run straight from GitHub:
+Run it from PyPI:
+
+```powershell
+uvx windows-computer-use-mcp
+```
+
+Or straight from GitHub (latest `main`):
 
 ```powershell
 uvx --from git+https://github.com/jeanluyac-sketch/antigravity-computer-use windows-computer-use-mcp
@@ -63,7 +71,7 @@ Add to `%APPDATA%\Claude\claude_desktop_config.json`:
   "mcpServers": {
     "windows-computer-use": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/jeanluyac-sketch/antigravity-computer-use", "windows-computer-use-mcp"]
+      "args": ["windows-computer-use-mcp"]
     }
   }
 }
@@ -72,7 +80,7 @@ Add to `%APPDATA%\Claude\claude_desktop_config.json`:
 ### Claude Code
 
 ```powershell
-claude mcp add windows-computer-use -- uvx --from git+https://github.com/jeanluyac-sketch/antigravity-computer-use windows-computer-use-mcp
+claude mcp add windows-computer-use -- uvx windows-computer-use-mcp
 ```
 
 ### Google Antigravity
