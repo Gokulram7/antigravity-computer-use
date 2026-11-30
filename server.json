@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jeanluyac-sketch/windows-computer-use-mcp",
+  "title": "Windows Computer Use",
+  "description": "Zero-disturbance Windows computer use: background input, UI Automation, occlusion-proof capture.",
+  "repository": {
+    "url": "https://github.com/jeanluyac-sketch/antigravity-computer-use",
+    "source": "github"
+  },
+  "version": "0.3.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "windows-computer-use-mcp",
+      "version": "0.3.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

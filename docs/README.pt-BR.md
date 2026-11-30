@@ -15,13 +15,13 @@ Servidor MCP para um agente de IA usar apps nativos do Windows **sem roubar seu 
 Requer Windows 10/11, Python 3.11+ e [uv](https://docs.astral.sh/uv/).
 
 ```powershell
-uvx --from git+https://github.com/jeanluyac-sketch/antigravity-computer-use windows-computer-use-mcp
+uvx windows-computer-use-mcp
 ```
 
 No Claude Code:
 
 ```powershell
-claude mcp add windows-computer-use -- uvx --from git+https://github.com/jeanluyac-sketch/antigravity-computer-use windows-computer-use-mcp
+claude mcp add windows-computer-use -- uvx windows-computer-use-mcp
 ```
 
 Configuração dos outros clientes, lista de ferramentas e fluxo recomendado: veja o [README em inglês](../README.md).

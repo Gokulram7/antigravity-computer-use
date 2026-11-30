@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
+
+- First PyPI release: `uvx windows-computer-use-mcp`.
+- Listed in the official MCP Registry as `io.github.jeanluyac-sketch/windows-computer-use-mcp`.
 
 - Prepare the project for open source: MIT license, generic MCP client setup (Claude Desktop, Claude Code, Antigravity, Cursor), contributing guide, security policy, issue/PR templates and Windows CI.
 - PyPI distribution name `windows-computer-use-mcp` with a `windows-computer-use-mcp` entry point (old `agy-computer-use-mcp` kept).
