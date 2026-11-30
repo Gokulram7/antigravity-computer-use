@@ -2,6 +2,9 @@
 
 [![CI](https://github.com/jeanluyac-sketch/antigravity-computer-use/actions/workflows/ci.yml/badge.svg)](https://github.com/jeanluyac-sketch/antigravity-computer-use/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/windows-computer-use-mcp.svg)](https://pypi.org/project/windows-computer-use-mcp/)
+[![Python](https://img.shields.io/pypi/pyversions/windows-computer-use-mcp.svg)](https://pypi.org/project/windows-computer-use-mcp/)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.jeanluyac--sketch%2Fwindows--computer--use--mcp-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.jeanluyac-sketch/windows-computer-use-mcp)
 
 **Zero-disturbance computer use for Windows, as an MCP server.** Let an AI agent drive native Windows apps (Win32, WPF, WinUI, Electron, Java, Qt) *without* stealing your mouse, keyboard or focus while you keep working.
 
