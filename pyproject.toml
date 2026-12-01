@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "windows-computer-use-mcp"
-version = "0.3.0"
+version = "0.4.0"
 description = "Zero-disturbance Windows computer-use MCP server: virtual displays, hidden isolated desktops, occlusion-proof window capture, background input and UI Automation form filling. Works with Claude, Antigravity, Cursor and any MCP client."
 readme = "README.md"
 license = "MIT"
@@ -28,8 +28,8 @@ dependencies = [
     "mcp>=1.2.0",
     "pillow>=10.0.0",
     "mss>=9.0.0",
-    "comtypes>=1.4.0",
-    "pywin32>=306",
+    "comtypes>=1.4.0; sys_platform == 'win32'",
+    "pywin32>=306; sys_platform == 'win32'",
 ]
 
 [project.optional-dependencies]

@@ -26,7 +26,19 @@ jobs:
           python -m pip install -e ".[dev]" build
       - name: Lint
         run: ruff check .
+      - name: Unit tests
+        run: python -m pytest tests/test_meta.py tests/test_input_config.py -q
       - name: Smoke test (imports and MCP tool registration)
         run: python scripts/smoke_test.py
       - name: Build sdist and wheel
         run: python -m build
+
+  unit-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest tests/test_meta.py tests/test_input_config.py -q

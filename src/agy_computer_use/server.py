@@ -1,4 +1,4 @@
-"""MCP stdio server exposing Zero-Disturbance Windows Computer Use tools (v0.2.0)."""
+"""MCP stdio server exposing Zero-Disturbance Windows Computer Use tools."""
 
 from __future__ import annotations
 
@@ -492,7 +492,25 @@ def fill_form(
     return _json_text(res)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        prog="windows-computer-use-mcp",
+        description="Zero-disturbance Windows computer-use MCP server (stdio). Run without arguments to serve.",
+    )
+    parser.add_argument("--version", action="store_true", help="print the version and exit")
+    parser.add_argument("--doctor", action="store_true", help="check the installation and print a Claude Desktop config")
+    args = parser.parse_args(argv)
+    if args.version:
+        from . import __version__
+
+        print(__version__)
+        return
+    if args.doctor:
+        from .doctor import main_doctor
+
+        raise SystemExit(main_doctor())
     mcp.run(transport="stdio")
 
 

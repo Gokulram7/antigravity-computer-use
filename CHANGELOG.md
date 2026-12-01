@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
+
+- `windows-computer-use-mcp --version` and `--doctor` (installation self-check that prints a ready-to-paste Claude Desktop config).
+- `pywin32` and `comtypes` are only required on Windows, so `pip install` and the unit tests also work on Linux and macOS.
+- CI now runs the unit tests (Windows and Ubuntu) in addition to lint, the smoke test and the build.
+- New guide: `docs/claude-desktop.md` (setup, first prompts, troubleshooting).
 
 - Configure the default User-Activity Guard threshold with `WCU_IDLE_THRESHOLD_MS`
   (positive milliseconds); unset or invalid values retain the 1200 ms default.
