@@ -69,6 +69,8 @@ uv pip install -e ".[dev]"
 
 ### Claude Desktop
 
+Step-by-step guide with first prompts and troubleshooting: [docs/claude-desktop.md](docs/claude-desktop.md). Check your install with `uvx windows-computer-use-mcp --doctor`.
+
 Add to `%APPDATA%\Claude\claude_desktop_config.json`:
 
 ```json
@@ -132,7 +134,9 @@ The end-to-end suite opens a real WinForms dialog, captures it, fills it and che
 python tests\test_computer_use.py
 ```
 
-CI runs lint, a build and an import/tool-registration smoke test on `windows-latest`.
+Platform-independent unit tests run anywhere: `python -m pytest tests/test_meta.py tests/test_input_config.py`.
+
+CI runs lint, unit tests, a build and an import/tool-registration smoke test on `windows-latest` (plus the unit tests on Ubuntu).
 
 ## Security
 
