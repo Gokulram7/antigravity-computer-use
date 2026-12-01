@@ -463,6 +463,25 @@ def get_process_name(pid: int) -> str:
     return ""
 
 
+def _resolve_process_name(hwnd: int, name: str) -> str:
+    """Report the hosted app (e.g. CalculatorApp.exe) for UWP frame windows instead of ApplicationFrameHost.exe."""
+    from .hosted import FRAME_HOST, pick_hosted_process
+
+    if name.lower() != FRAME_HOST:
+        return name
+    child_names: list[str] = []
+    enum_proc = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+
+    def _cb(child: int, _lparam: int) -> bool:
+        pid = wintypes.DWORD(0)
+        user32.GetWindowThreadProcessId(child, ctypes.byref(pid))
+        child_names.append(get_process_name(int(pid.value)))
+        return True
+
+    user32.EnumChildWindows(hwnd, enum_proc(_cb), 0)
+    return pick_hosted_process(name, child_names)
+
+
 def get_window_title(hwnd: int) -> str:
     length = user32.GetWindowTextLengthW(hwnd)
     if length <= 0:
@@ -524,7 +543,7 @@ def get_window_info(hwnd: int, monitors: list[MonitorInfo] | None = None) -> Win
         title=get_window_title(hwnd),
         class_name=get_window_class(hwnd),
         pid=int(pid.value),
-        process_name=get_process_name(int(pid.value)),
+        process_name=_resolve_process_name(hwnd, get_process_name(int(pid.value))),
         window_rect=win_rect,
         client_rect=client_rect,
         monitor_index=mon_idx,

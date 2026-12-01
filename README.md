@@ -146,7 +146,7 @@ The end-to-end suite opens a real WinForms dialog, captures it, fills it and che
 python tests\test_computer_use.py
 ```
 
-Platform-independent unit tests run anywhere: `python -m pytest tests/test_meta.py tests/test_input_config.py tests/test_delivery.py`.
+Platform-independent unit tests run anywhere: `python -m pytest tests/test_meta.py tests/test_input_config.py tests/test_delivery.py tests/test_hosted.py`.
 
 CI runs lint, unit tests, a build and an import/tool-registration smoke test on `windows-latest` (plus the unit tests on Ubuntu).
 
