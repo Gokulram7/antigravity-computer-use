@@ -41,8 +41,8 @@ Issues = "https://github.com/jeanluyac-sketch/antigravity-computer-use/issues"
 Changelog = "https://github.com/jeanluyac-sketch/antigravity-computer-use/blob/main/CHANGELOG.md"
 
 [project.scripts]
-windows-computer-use-mcp = "agy_computer_use.server:main"
-agy-computer-use-mcp = "agy_computer_use.server:main"
+windows-computer-use-mcp = "agy_computer_use.launcher:main"
+agy-computer-use-mcp = "agy_computer_use.launcher:main"
 agy-computer-use = "agy_computer_use.cli:main"
 
 [tool.setuptools.packages.find]

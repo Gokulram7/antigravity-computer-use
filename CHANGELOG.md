@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- New `launcher` entry point: `--version`, `--help` and `--doctor` work on any platform; serving off Windows exits with a clear message.
+- `Dockerfile`, `.dockerignore` and `glama.json` for MCP directory checks (Linux image runs the CLI only; the server needs Windows).
+
 ## 0.4.1
 
 - `list_windows` / `process_contains` now see the real app behind UWP frame windows (`CalculatorApp.exe`, `SystemSettings.exe`) instead of `ApplicationFrameHost.exe`.
