@@ -33,7 +33,7 @@ Notepad (Windows 11) filled **in the background** through UI Automation while th
 
 <p align="center"><img src="docs/demo-notepad.png" alt="Notepad on Windows 11 with the text 'Hello via UIA from windows-computer-use-mcp 0.4.0' typed by the server and captured by capture_window" width="860"></p>
 
-> Note: modern WinUI apps such as the new Notepad ignore posted `WM_CHAR` messages, so `type_text(mode="background")` can report success without any text appearing ([#22](https://github.com/jeanluyac-sketch/antigravity-computer-use/issues/22)). Prefer `fill_form` (UI Automation) for those apps, or `mode="paste"` / `mode="sendinput"` with the guards.
+> Windows 11's new Notepad ignores posted `WM_CHAR` messages. Since 0.4.0, `type_text(mode="background")` reads the control back, falls back to UI Automation when needed, and reports `delivery: verified | unverified | not_delivered` instead of claiming success blindly ([#22](https://github.com/jeanluyac-sketch/antigravity-computer-use/issues/22)).
 
 ## Tools
 
@@ -142,7 +142,7 @@ The end-to-end suite opens a real WinForms dialog, captures it, fills it and che
 python tests\test_computer_use.py
 ```
 
-Platform-independent unit tests run anywhere: `python -m pytest tests/test_meta.py tests/test_input_config.py`.
+Platform-independent unit tests run anywhere: `python -m pytest tests/test_meta.py tests/test_input_config.py tests/test_delivery.py`.
 
 CI runs lint, unit tests, a build and an import/tool-registration smoke test on `windows-latest` (plus the unit tests on Ubuntu).
 

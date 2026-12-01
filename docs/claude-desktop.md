@@ -33,7 +33,7 @@ Safe, read-only:
 
 Acting (the agent works in the background and leaves your cursor alone):
 
-- "Open Notepad, put a short shopping list in the text editor with fill_form, then capture the window to confirm. Do not touch my mouse." (Windows 11 Notepad ignores background keystrokes, so UI Automation is the reliable route; see issue #22.)
+- "Open Notepad, put a short shopping list in the text editor with fill_form, then capture the window to confirm. Do not touch my mouse."
 - "Fill the form in the open dialog with these values: name = Ana, accept the terms, then press Submit."
 
 If the app ignores background input, the agent falls back to foreground input only after you have been idle for the configured time, and aborts with `user_active` or `focus_lost` if you touch the machine.
