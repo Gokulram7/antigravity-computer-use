@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping! Issues and pull requests in English or Portuguese are welcome.
+Thanks for helping! Issues and pull requests in English or Portuguese are welcome. (Português: [docs/CONTRIBUTING.pt-BR.md](docs/CONTRIBUTING.pt-BR.md))
 
 ## Quick start
 

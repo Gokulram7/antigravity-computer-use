@@ -28,4 +28,4 @@ Configuração dos outros clientes, lista de ferramentas e fluxo recomendado: ve
 
 ## Contribuir
 
-Contribuições em português são bem-vindas, inclusive em docs e traduções. Veja [CONTRIBUTING.md](../CONTRIBUTING.md).
+Contribuições em português são bem-vindas, inclusive em docs e traduções. Veja [CONTRIBUTING.pt-BR.md](CONTRIBUTING.pt-BR.md) e as issues com a etiqueta [`good first issue`](https://github.com/jeanluyac-sketch/antigravity-computer-use/labels/good%20first%20issue).

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="14">
+  <rect width="860" height="250" fill="#0d1117" rx="12"/>
+  <g fill="#161b22" stroke="#30363d">
+    <rect x="20" y="70" width="170" height="110" rx="10"/>
+    <rect x="245" y="70" width="190" height="110" rx="10"/>
+    <rect x="490" y="30" width="170" height="80" rx="10"/>
+    <rect x="490" y="140" width="170" height="80" rx="10"/>
+    <rect x="700" y="70" width="140" height="110" rx="10"/>
+  </g>
+  <g fill="#e6edf3" text-anchor="middle">
+    <text x="105" y="115" font-weight="600">MCP client</text><text x="105" y="138" fill="#8b949e">Claude, Cursor,</text><text x="105" y="157" fill="#8b949e">VS Code, Antigravity</text>
+    <text x="340" y="105" font-weight="600">windows-computer-use-mcp</text><text x="340" y="130" fill="#8b949e">guards: user idle,</text><text x="340" y="149" fill="#8b949e">focus lock, no global typing</text>
+    <text x="575" y="65" font-weight="600">Background input</text><text x="575" y="88" fill="#8b949e">WM_* messages, UIA patterns</text>
+    <text x="575" y="175" font-weight="600">Isolated place to work</text><text x="575" y="198" fill="#8b949e">virtual monitor / hidden desktop</text>
+    <text x="770" y="115" font-weight="600">Windows app</text><text x="770" y="138" fill="#8b949e">your cursor and focus</text><text x="770" y="157" fill="#8b949e">stay untouched</text>
+  </g>
+  <g stroke="#58a6ff" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M190 125H245"/><path d="M435 110L490 75"/><path d="M435 140L490 175"/><path d="M660 70L700 105"/><path d="M660 180L700 145"/>
+  </g>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#58a6ff"/></marker></defs>
+</svg>

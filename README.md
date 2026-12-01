@@ -12,6 +12,8 @@ Works with any [Model Context Protocol](https://modelcontextprotocol.io) client:
 
 > Português: veja [docs/README.pt-BR.md](docs/README.pt-BR.md).
 
+<p align="center"><img src="docs/how-it-works.svg" alt="Diagram: MCP client calls the server, which applies safety guards and acts on Windows apps through background input or an isolated display, leaving the user's cursor and focus untouched" width="860"></p>
+
 <!-- mcp-name: io.github.jeanluyac-sketch/windows-computer-use-mcp -->
 
 ## Why
@@ -123,7 +125,13 @@ This server can click and type on your computer. Only connect it to clients and 
 
 ## Contributing
 
-Contributions are welcome, including docs and translations. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and issues labelled `good first issue`.
+Contributions are welcome, including docs and translations, and you do not need Windows for docs work.
+
+1. Pick an issue labelled [`good first issue`](https://github.com/jeanluyac-sketch/antigravity-computer-use/labels/good%20first%20issue) and comment that you will take it.
+2. Follow [CONTRIBUTING.md](CONTRIBUTING.md) (English) or [docs/CONTRIBUTING.pt-BR.md](docs/CONTRIBUTING.pt-BR.md) (Português).
+3. Open a small, focused pull request.
+
+Questions or ideas? Open an issue or a discussion, in English or Portuguese.
 
 ## License
 
