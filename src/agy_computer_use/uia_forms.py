@@ -337,6 +337,68 @@ def inspect_ui(
     }
 
 
+def _find_text_element(hwnd: int, max_depth: int = 8, time_budget: float = 2.0) -> tuple[Any, Any] | None:
+    """Find the editable text control (ValuePattern, Edit/Document), preferring the one with keyboard focus."""
+    uia, mod = _create_uia()
+    root = uia.ElementFromHandle(hwnd)
+    if not root:
+        return None
+    walker = uia.ControlViewWalker
+    deadline = time.monotonic() + time_budget
+    stack: list[tuple[Any, int]] = [(root, 0)]
+    first = None
+    while stack and time.monotonic() < deadline:
+        el, depth = stack.pop()
+        try:
+            if CONTROL_TYPE_NAMES.get(int(el.CurrentControlType), "") in ("Edit", "Document"):
+                vp = el.GetCurrentPattern(UIA_ValuePatternId)
+                if vp and not vp.QueryInterface(mod.IUIAutomationValuePattern).CurrentIsReadOnly:
+                    if el.CurrentHasKeyboardFocus:
+                        return el, mod
+                    first = first or el
+        except Exception:
+            pass
+        if depth < max_depth:
+            kids: list[Any] = []
+            try:
+                child = walker.GetFirstChildElement(el)
+                while child and len(kids) < 200:
+                    kids.append(child)
+                    child = walker.GetNextSiblingElement(child)
+            except Exception:
+                pass
+            stack.extend((k, depth + 1) for k in reversed(kids))
+    return (first, mod) if first is not None else None
+
+
+def read_text_value(hwnd: int) -> str | None:
+    """Current text of the window's editable control through UI Automation, or None if unreadable."""
+    try:
+        found = _find_text_element(hwnd)
+        if not found:
+            return None
+        el, mod = found
+        vp = el.GetCurrentPattern(UIA_ValuePatternId).QueryInterface(mod.IUIAutomationValuePattern)
+        return str(vp.CurrentValue or "")
+    except Exception:
+        return None
+
+
+def append_text_value(hwnd: int, text: str, replace: bool = False) -> bool:
+    """Set (or append to) the editable control's text with ValuePattern. True if it was accepted."""
+    try:
+        found = _find_text_element(hwnd)
+        if not found:
+            return False
+        el, mod = found
+        vp = el.GetCurrentPattern(UIA_ValuePatternId).QueryInterface(mod.IUIAutomationValuePattern)
+        current = "" if replace else str(vp.CurrentValue or "")
+        vp.SetValue(current + text)
+        return True
+    except Exception:
+        return False
+
+
 def _find_live_element(
     hwnd: int,
     element_id: str | None = None,

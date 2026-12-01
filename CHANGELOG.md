@@ -2,6 +2,8 @@
 
 ## 0.4.0
 
+- Fix #22: `type_text(mode="background")` no longer reports success it cannot confirm. It reads the control back through UI Automation, falls back to UIA `ValuePattern` when the app ignores `WM_CHAR` (e.g. Windows 11 Notepad), and returns `delivery`: `verified`, `unverified` (`typed: null`) or `not_delivered` (`ok: false`).
+
 - `windows-computer-use-mcp --version` and `--doctor` (installation self-check that prints a ready-to-paste Claude Desktop config).
 - `pywin32` and `comtypes` are only required on Windows, so `pip install` and the unit tests also work on Linux and macOS.
 - CI now runs the unit tests (Windows and Ubuntu) in addition to lint, the smoke test and the build.

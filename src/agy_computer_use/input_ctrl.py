@@ -722,11 +722,16 @@ def type_text(
     if effective_mode in ("background", "message"):
         if hwnd is None:
             raise ValueError("mode='background'/'message' requires hwnd.")
+        from . import uia_forms
+        from .delivery import classify_delivery
+
         target = get_window_focused_child(hwnd)
+        before = uia_forms.read_text_value(hwnd) if not clear_first else ""
         if clear_first:
             # EM_SETSEL(0, -1) + WM_CLEAR works on standard Win32 Edit/RichEdit controls in background
             user32.SendMessageW(target, 0x00B1, 0, -1)
             user32.SendMessageW(target, 0x0303, 0, 0)
+            before = uia_forms.read_text_value(hwnd)
         for ch in text:
             if ch == "\n":
                 user32.PostMessageW(target, WM_KEYDOWN, 0x0D, 0)
@@ -739,14 +744,33 @@ def type_text(
         if press_enter:
             user32.PostMessageW(target, WM_KEYDOWN, 0x0D, 0)
             user32.PostMessageW(target, WM_KEYUP, 0x0D, 0)
-        return {
-            "ok": True,
-            "typed": True,
+        # Posted messages are fire-and-forget: read the control back instead of assuming delivery.
+        time.sleep(0.15 + 0.002 * len(text))
+        after = uia_forms.read_text_value(hwnd)
+        payload = text + ("\n" if press_enter else "")
+        delivery = classify_delivery(before, after, payload)
+        method = "wm_char"
+        if delivery == "not_delivered":
+            # The app ignores posted keystrokes (e.g. WinUI Notepad): fall back to UI Automation.
+            if uia_forms.append_text_value(hwnd, payload, replace=bool(clear_first)):
+                after = uia_forms.read_text_value(hwnd)
+                delivery = classify_delivery(before, after, payload)
+                method = "uia_value_pattern"
+        result = {
+            "ok": delivery != "not_delivered",
+            "typed": {"verified": True, "unverified": None, "not_delivered": False}[delivery],
+            "delivery": delivery,
+            "method": method,
             "mode": "background",
             "target_hwnd": target,
             "length": len(text),
             "press_enter": press_enter,
         }
+        if delivery == "unverified":
+            result["hint"] = "Messages were posted but the control's text could not be read back; capture_window to confirm."
+        if delivery == "not_delivered":
+            result["hint"] = "The app ignored background input. Use fill_form (UI Automation) or mode='paste'/'sendinput'."
+        return result
 
     # Guarded foreground modes: paste / sendinput
     idle_abort = _guard_user_activity(respect_user_input, user_idle_ms, wait_for_idle_seconds)
