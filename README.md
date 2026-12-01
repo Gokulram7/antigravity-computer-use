@@ -121,6 +121,10 @@ Restart the server after changing it. Unset, empty, noninteger, zero or negative
 values fall back to **1200 ms**. An explicit `user_idle_ms` tool argument takes
 precedence. Existing focus locks and background-input behavior still apply.
 
+## Compatibility
+
+Which apps work in the background is tracked in [docs/compatibility.md](docs/compatibility.md). Please add the apps you try.
+
 ## Optional extras
 
 - **Virtual Display Driver:** `scripts\install-vdd-admin.cmd` (asks for UAC) installs a virtual monitor; `scripts\manage-vdd.ps1` manages it. The agent then works on a screen you are not looking at.
