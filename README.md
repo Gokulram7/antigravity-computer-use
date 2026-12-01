@@ -27,6 +27,14 @@ Most computer-use tools move the real cursor and type into whatever window has f
 - **Somewhere else to work.** Apps can run on a virtual monitor (Virtual Display Driver) or on a hidden isolated desktop (`CreateDesktopW`, no admin rights).
 - **Occlusion-proof capture.** `PrintWindow` + `PW_RENDERFULLCONTENT` captures a window even when it is covered or off-screen, with optional grid and Set-of-Mark badges for UI elements.
 
+## Demo
+
+Notepad (Windows 11) filled **in the background** through UI Automation while the window was not the one in focus, then captured with `PrintWindow`. Real output of the server's own `fill_field` and `capture_window`:
+
+<p align="center"><img src="docs/demo-notepad.png" alt="Notepad on Windows 11 with the text 'Hello via UIA from windows-computer-use-mcp 0.4.0' typed by the server and captured by capture_window" width="860"></p>
+
+> Note: modern WinUI apps such as the new Notepad ignore posted `WM_CHAR` messages, so `type_text(mode="background")` can report success without any text appearing ([#22](https://github.com/jeanluyac-sketch/antigravity-computer-use/issues/22)). Prefer `fill_form` (UI Automation) for those apps, or `mode="paste"` / `mode="sendinput"` with the guards.
+
 ## Tools
 
 | Tool | What it does |
