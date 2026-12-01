@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- `list_windows` / `process_contains` now see the real app behind UWP frame windows (`CalculatorApp.exe`, `SystemSettings.exe`) instead of `ApplicationFrameHost.exe`.
+- New `docs/compatibility.md` with results from real runs: Calculator, File Explorer, Paint, Settings, Edge, Notepad.
+
 ## 0.4.0
 
 - Fix #22: `type_text(mode="background")` no longer reports success it cannot confirm. It reads the control back through UI Automation, falls back to UIA `ValuePattern` when the app ignores `WM_CHAR` (e.g. Windows 11 Notepad), and returns `delivery`: `verified`, `unverified` (`typed: null`) or `not_delivered` (`ok: false`).
