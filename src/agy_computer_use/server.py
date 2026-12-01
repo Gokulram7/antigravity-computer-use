@@ -492,26 +492,17 @@ def fill_form(
     return _json_text(res)
 
 
-def main(argv: list[str] | None = None) -> None:
-    import argparse
-
-    parser = argparse.ArgumentParser(
-        prog="windows-computer-use-mcp",
-        description="Zero-disturbance Windows computer-use MCP server (stdio). Run without arguments to serve.",
-    )
-    parser.add_argument("--version", action="store_true", help="print the version and exit")
-    parser.add_argument("--doctor", action="store_true", help="check the installation and print a Claude Desktop config")
-    args = parser.parse_args(argv)
-    if args.version:
-        from . import __version__
-
-        print(__version__)
-        return
-    if args.doctor:
-        from .doctor import main_doctor
-
-        raise SystemExit(main_doctor())
+def serve() -> None:
     mcp.run(transport="stdio")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Kept for backwards compatibility with the old console-script target."""
+    from .launcher import main as launcher_main
+
+    code = launcher_main(argv)
+    if code:
+        raise SystemExit(code)
 
 
 if __name__ == "__main__":
